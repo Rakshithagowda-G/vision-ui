@@ -1,0 +1,220 @@
+/*!
+ * Light Theme Styles
+ * Applied ONLY when [data-theme="light"] is present
+ * Dark mode remains completely untouched
+ */
+
+/* Import Poppins font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* CSS Variables for Light Theme */
+[data-theme="light"] {
+  --bg: #f5f6fa;
+  --card-bg: #ffffff;
+  --sidebar-bg: #e9efff;
+  --text: #1e1e1e;
+  --text-muted: #4b4b4b;
+  --primary-blue: #3a7afe;
+  --graph-line-blue: #4d8fff;
+  --border: #f0f0f0;
+  --shadow-light: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Global font-family for light mode only - excluding navbar */
+[data-theme="light"] * {
+  font-family: "Poppins", sans-serif !important;
+}
+
+/* Exclude navbar from Poppins font to keep original styling */
+[data-theme="light"] .MuiAppBar-root,
+[data-theme="light"] .MuiAppBar-root *,
+[data-theme="light"] [class*="MuiAppBar"],
+[data-theme="light"] [class*="MuiAppBar"] *,
+[data-theme="light"] [class*="Navbar"],
+[data-theme="light"] [class*="Navbar"] *,
+[data-theme="light"] [class*="navbar"],
+[data-theme="light"] [class*="navbar"] * {
+  font-family: '"Plus Jakarta Display", "Helvetica", "Arial", sans-serif' !important;
+}
+
+/* Body Background - Light Mode Only */
+[data-theme="light"] body {
+  background: var(--bg) !important;
+  background-image: none !important;
+  background-size: auto !important;
+  background-position: initial !important;
+  background-repeat: no-repeat !important;
+  background-attachment: initial !important;
+}
+
+[data-theme="light"] html {
+  background: var(--bg) !important;
+  background-image: none !important;
+}
+
+/* Main content area background */
+/* Removed !important from background to allow inline styles (like colored boxes) to override */
+[data-theme="light"] #root,
+[data-theme="light"] [class*="MuiBox-root"]:not([class*="MuiCard"]):not([class*="MuiDrawer"]) {
+  background: var(--bg);
+  background-image: none;
+}
+
+/* Cards - Light Mode Only */
+[data-theme="light"] .MuiCard-root,
+[data-theme="light"] [class*="MuiCard"],
+[data-theme="light"] [class*="card"] {
+  background: var(--card-bg) !important;
+  box-shadow: var(--shadow-light) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 18px !important;
+  backdrop-filter: none !important;
+}
+
+/* Remove gradients from cards in light mode */
+[data-theme="light"] .MuiCard-root,
+[data-theme="light"] [class*="MuiCard"],
+[data-theme="light"] [class*="card"] {
+  background-image: none !important;
+  background: var(--card-bg) !important;
+}
+
+/* Sidebar - Light Mode Only */
+[data-theme="light"] .MuiDrawer-paper,
+[data-theme="light"] [class*="MuiDrawer"],
+[data-theme="light"] [class*="sidenav"],
+[data-theme="light"] [class*="sidebar"] {
+  background: var(--sidebar-bg) !important;
+  backdrop-filter: none !important;
+  border-right: 1px solid #d3dbff !important;
+}
+
+/* Text Colors - Light Mode Only */
+[data-theme="light"] .MuiTypography-root,
+[data-theme="light"] [class*="MuiTypography"],
+[data-theme="light"] p,
+[data-theme="light"] span,
+[data-theme="light"] div,
+[data-theme="light"] label,
+[data-theme="light"] .text,
+[data-theme="light"] .label {
+  color: var(--text) !important;
+}
+
+[data-theme="light"] [class*="text-muted"],
+[data-theme="light"] [class*="secondary"] {
+  color: var(--text-muted) !important;
+}
+
+/* Graph Lines - Light Mode Only */
+[data-theme="light"] .apexcharts-line-series path,
+[data-theme="light"] .apexcharts-line-series polyline,
+[data-theme="light"] [class*="graph-line"],
+[data-theme="light"] svg[class*="apexcharts"] path[stroke] {
+  stroke: var(--graph-line-blue) !important;
+}
+
+[data-theme="light"] .apexcharts-line-series .apexcharts-area {
+  fill: var(--graph-line-blue) !important;
+}
+
+/* Primary Blue for Buttons and Icons - Light Mode Only */
+[data-theme="light"] .MuiButton-root[class*="primary"],
+[data-theme="light"] .MuiIconButton-root[class*="primary"],
+[data-theme="light"] [class*="primary"] {
+  color: var(--primary-blue) !important;
+}
+
+/* Borders - Light Mode Only */
+[data-theme="light"] [class*="border"],
+[data-theme="light"] [class*="MuiDivider"] {
+  border-color: var(--border) !important;
+}
+
+/* STRICT OVERRIDES FOR CARDS IN LIGHT MODE */
+[data-theme='light'] .card,
+[data-theme='light'] .card-body,
+[data-theme='light'] .card-container,
+[data-theme='light'] .content-box,
+[data-theme='light'] .inner-card,
+[data-theme='light'] .section-bg,
+[data-theme='light'] .MuiCard-root {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+/* Remove grey backgrounds from ALL elements inside cards */
+[data-theme='light'] .MuiCard-root *,
+[data-theme='light'] [class*="MuiCard"] *,
+[data-theme='light'] [class*="card"] * {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* But keep white background for the card itself */
+[data-theme='light'] .MuiCard-root,
+[data-theme='light'] [class*="MuiCard"]:not([class*="MuiCardContent"]):not([class*="MuiCardMedia"]),
+[data-theme='light'] [class*="card"]:not([class*="card-body"]):not([class*="card-content"]) {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+/* Remove grey backgrounds from MuiBox inside cards */
+[data-theme='light'] .MuiCard-root .MuiBox-root,
+[data-theme='light'] [class*="MuiCard"] .MuiBox-root,
+[data-theme='light'] [class*="card"] .MuiBox-root {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Remove grey backgrounds from divs inside cards */
+[data-theme='light'] .MuiCard-root > div,
+[data-theme='light'] [class*="MuiCard"] > div,
+[data-theme='light'] [class*="card"] > div {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Remove grey backgrounds from sections inside cards */
+[data-theme='light'] .MuiCard-root section,
+[data-theme='light'] [class*="MuiCard"] section,
+[data-theme='light'] [class*="card"] section {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Ensure card content areas are white, not grey */
+[data-theme='light'] .MuiCardContent-root,
+[data-theme='light'] [class*="MuiCardContent"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Standardize card border-radius to 18-20px in light mode */
+[data-theme='light'] .MuiCard-root,
+[data-theme='light'] [class*="MuiCard"] {
+  border-radius: 18px !important;
+}
+
+/* Navbar icons - ensure visibility in light mode */
+[data-theme='light'] .MuiAppBar-root .MuiIcon-root,
+[data-theme='light'] .MuiAppBar-root .MuiSvgIcon-root,
+[data-theme='light'] .MuiAppBar-root .material-icons,
+[data-theme='light'] .MuiAppBar-root .material-icons-round,
+[data-theme='light'] .MuiAppBar-root .MuiIconButton-root .MuiIcon-root,
+[data-theme='light'] .MuiAppBar-root .MuiIconButton-root .MuiSvgIcon-root,
+[data-theme='light'] .MuiAppBar-root .MuiIconButton-root .material-icons {
+  color: #374151 !important;
+  fill: #374151 !important;
+}
+
+/* Navbar input search icon - light mode */
+[data-theme='light'] .MuiAppBar-root .MuiInputBase-root .MuiIcon-root,
+[data-theme='light'] .MuiAppBar-root .MuiInputBase-root .material-icons {
+  color: #374151 !important;
+}
